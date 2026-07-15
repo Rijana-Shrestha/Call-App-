@@ -1,6 +1,6 @@
 //ALL VARIABLES AND DOC SELECTIONS
 const showModal = document.querySelector("#showModal");
-const cardsContainer = document.querySelector(".cards-container");
+const cardsContainer = document.querySelector("#cards-container");
 const upBtn = document.querySelector("#upBtn");
 const downBtn = document.querySelector("#downBtn");
 const modal = document.querySelector(".form-container");
@@ -15,7 +15,6 @@ const purposeInput = form.querySelector("#purpose");
 const categoryRadiosInput = form.querySelectorAll('input[name="category"]');
 const submitButton = form.querySelector(".create-btn");
 
-//CODE STARTS HERE
 function savedToLocalStorage(obj) {
   if (localStorage.getItem("tasks") === null) {
     let oldTasks = [];
@@ -90,12 +89,15 @@ form.addEventListener("submit", (evt) => {
   setTimeout(() => {
     alert("Form Submitted");
   }, 0);
-  showCards();
+  window.location.reload(true);
 });
 
 const allTasks = JSON.parse(localStorage.getItem("tasks")) || [];
 
 function showCards() {
+  cardsContainer.innerHTML = "";
+  cardsContainer.classList.add("cards-container");
+
   allTasks.forEach((task) => {
     const stack = document.createElement("div");
     stack.classList.add("stack");
@@ -171,7 +173,9 @@ function showCards() {
   });
 }
 
-showCards();
+if (allTasks.length > 0) {
+  showCards();
+}
 
 // upBtn.addEventListener("click", () => {
 //
@@ -180,7 +184,7 @@ showCards();
 // downBtn.addEventListener("click", () => {});
 
 upBtn.addEventListener("click", () => {
-  // console.log(cardsContainer);
+  console.log(cardsContainer);
   const lastCard = cardsContainer.lastElementChild;
   if (lastCard) {
     cardsContainer.insertBefore(lastCard, cardsContainer.firstElementChild); // bring last card to front
@@ -188,7 +192,7 @@ upBtn.addEventListener("click", () => {
 });
 
 downBtn.addEventListener("click", () => {
-  // console.log(cardsContainer);
+  //  console.log(cardsContainer);
   const firstCard = cardsContainer.firstElementChild;
   if (firstCard) {
     cardsContainer.appendChild(firstCard); // send front card to the back
