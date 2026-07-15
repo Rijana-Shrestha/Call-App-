@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+    <title>Call Notes</title>
+  </head>
+
+  <body>
+    <!-- NEW CALL FORM -->
+
+    <div class="form-container">
+      <form>
+        <h2>New Call</h2>
+
+        <label for="image">Image URL</label>
+        <input
+          type="text"
+          id="image"
+          placeholder="https://example.com/photo.jpg"
+        />
+
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Enter full name" />
+
+        <label for="hometown">Home Town</label>
+        <input type="text" id="hometown" placeholder="Enter home town" />
+
+        <label for="purpose">Purpose</label>
+        <input
+          type="text"
+          id="purpose"
+          placeholder="e.g., Quick appointment note"
+        />
+
+        <p class="category-title">Category</p>
+
+        <div class="categories">
+          <label class="category emergency">
+            <input type="radio" name="category" value="emergency" />
+            Emergency
+          </label>
+
+          <label class="category important">
+            <input type="radio" name="category" value="important" />
+            Important
+          </label>
+
+          <label class="category urgent">
+            <input type="radio" name="category" value="urgent" />
+            Urgent
+          </label>
+
+          <label class="category no-rush">
+            <input type="radio" name="category" value="no-rush" />
+            No Rush
+          </label>
+        </div>
+
+        <button type="submit" class="create-btn">Create Note</button>
+
+        <button type="button" class="close-btn" id="closeBtn">Close</button>
+      </form>
+    </div>
+
+    <!-- NOTE / CONTACT CARD -->
+
+    <div class="note-container">
+      <div class="left-icons">
+        <button id="showModal">
+          <i class="fa-solid fa-plus"></i>
+        </button>
+
+        <button id="upBtn">
+          <i class="fa-solid fa-arrow-up"></i>
+        </button>
+
+        <button id="downBtn">
+          <i class="fa-solid fa-arrow-down"></i>
+        </button>
+      </div>
+
+      <!-- Generated cards go here -->
+      <div class="cards-container"></div>
+
+      <div class="right-colors">
+        <button class="color-btn black"></button>
+        <button class="color-btn purple"></button>
+        <button class="color-btn orange"></button>
+        <button class="color-btn teal"></button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
